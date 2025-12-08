@@ -1,0 +1,496 @@
+[
+    {
+        "label": "cv2",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "cv2",
+        "description": "cv2",
+        "detail": "cv2",
+        "documentation": {}
+    },
+    {
+        "label": "mediapipe",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "mediapipe",
+        "description": "mediapipe",
+        "detail": "mediapipe",
+        "documentation": {}
+    },
+    {
+        "label": "numpy",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "numpy",
+        "description": "numpy",
+        "detail": "numpy",
+        "documentation": {}
+    },
+    {
+        "label": "tkinter",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "tkinter",
+        "description": "tkinter",
+        "detail": "tkinter",
+        "documentation": {}
+    },
+    {
+        "label": "filedialog",
+        "importPath": "tkinter",
+        "description": "tkinter",
+        "isExtraImport": true,
+        "detail": "tkinter",
+        "documentation": {}
+    },
+    {
+        "label": "Thread",
+        "importPath": "threading",
+        "description": "threading",
+        "isExtraImport": true,
+        "detail": "threading",
+        "documentation": {}
+    },
+    {
+        "label": "Image",
+        "importPath": "PIL",
+        "description": "PIL",
+        "isExtraImport": true,
+        "detail": "PIL",
+        "documentation": {}
+    },
+    {
+        "label": "ImageTk",
+        "importPath": "PIL",
+        "description": "PIL",
+        "isExtraImport": true,
+        "detail": "PIL",
+        "documentation": {}
+    },
+    {
+        "label": "pyttsx3",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "pyttsx3",
+        "description": "pyttsx3",
+        "detail": "pyttsx3",
+        "documentation": {}
+    },
+    {
+        "label": "sendalert",
+        "importPath": "sendmail",
+        "description": "sendmail",
+        "isExtraImport": true,
+        "detail": "sendmail",
+        "documentation": {}
+    },
+    {
+        "label": "smtplib",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "smtplib",
+        "description": "smtplib",
+        "detail": "smtplib",
+        "documentation": {}
+    },
+    {
+        "label": "ssl",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "ssl",
+        "description": "ssl",
+        "detail": "ssl",
+        "documentation": {}
+    },
+    {
+        "label": "MIMEText",
+        "importPath": "email.mime.text",
+        "description": "email.mime.text",
+        "isExtraImport": true,
+        "detail": "email.mime.text",
+        "documentation": {}
+    },
+    {
+        "label": "formataddr",
+        "importPath": "email.utils",
+        "description": "email.utils",
+        "isExtraImport": true,
+        "detail": "email.utils",
+        "documentation": {}
+    },
+    {
+        "label": "MIMEMultipart",
+        "importPath": "email.mime.multipart",
+        "description": "email.mime.multipart",
+        "isExtraImport": true,
+        "detail": "email.mime.multipart",
+        "documentation": {}
+    },
+    {
+        "label": "MIMEBase",
+        "importPath": "email.mime.base",
+        "description": "email.mime.base",
+        "isExtraImport": true,
+        "detail": "email.mime.base",
+        "documentation": {}
+    },
+    {
+        "label": "encoders",
+        "importPath": "email",
+        "description": "email",
+        "isExtraImport": true,
+        "detail": "email",
+        "documentation": {}
+    },
+    {
+        "label": "isFall",
+        "kind": 2,
+        "importPath": "falldetec",
+        "description": "falldetec",
+        "peekOfCode": "def isFall(w, h):\n    if h == 0:  # Prevent division by zero\n        return False\n    ratio = float(w) / h\n    if ratio >= 0.80:\n        print(f\"Fall detected! Ratio: {ratio}\")\n        return True\n    return False\n# Initialize MediaPipe Pose model\nmp_pose = mp.solutions.pose",
+        "detail": "falldetec",
+        "documentation": {}
+    },
+    {
+        "label": "calculate_angle",
+        "kind": 2,
+        "importPath": "falldetec",
+        "description": "falldetec",
+        "peekOfCode": "def calculate_angle(a, b, c):\n    a = np.array(a)  # First point\n    b = np.array(b)  # Mid point\n    c = np.array(c)  # End point\n    ba = a - b\n    bc = c - b\n    cosine_angle = np.dot(ba, bc) / (np.linalg.norm(ba) * np.linalg.norm(bc))\n    angle = np.arccos(np.clip(cosine_angle, -1.0, 1.0))  # Prevent domain error\n    return np.degrees(angle)\n# Open webcam or video file",
+        "detail": "falldetec",
+        "documentation": {}
+    },
+    {
+        "label": "obj_id",
+        "kind": 5,
+        "importPath": "falldetec",
+        "description": "falldetec",
+        "peekOfCode": "obj_id = 0\nnet = cv2.dnn.readNet(\"yolov3-tiny.weights\", \"yolov3-tiny.cfg\")\nclasses = []\nwith open(\"coco.names\", \"r\") as f:\n    classes = [line.strip() for line in f.readlines()]\ncolors = np.random.uniform(0, 255, size=(len(classes), 3))\nlayer_names = net.getLayerNames()\noutputlayers = [layer_names[i - 1] for i in net.getUnconnectedOutLayers()]\n# Initialize fall alert flag\nalert = 1",
+        "detail": "falldetec",
+        "documentation": {}
+    },
+    {
+        "label": "net",
+        "kind": 5,
+        "importPath": "falldetec",
+        "description": "falldetec",
+        "peekOfCode": "net = cv2.dnn.readNet(\"yolov3-tiny.weights\", \"yolov3-tiny.cfg\")\nclasses = []\nwith open(\"coco.names\", \"r\") as f:\n    classes = [line.strip() for line in f.readlines()]\ncolors = np.random.uniform(0, 255, size=(len(classes), 3))\nlayer_names = net.getLayerNames()\noutputlayers = [layer_names[i - 1] for i in net.getUnconnectedOutLayers()]\n# Initialize fall alert flag\nalert = 1\n# Fall detection function",
+        "detail": "falldetec",
+        "documentation": {}
+    },
+    {
+        "label": "classes",
+        "kind": 5,
+        "importPath": "falldetec",
+        "description": "falldetec",
+        "peekOfCode": "classes = []\nwith open(\"coco.names\", \"r\") as f:\n    classes = [line.strip() for line in f.readlines()]\ncolors = np.random.uniform(0, 255, size=(len(classes), 3))\nlayer_names = net.getLayerNames()\noutputlayers = [layer_names[i - 1] for i in net.getUnconnectedOutLayers()]\n# Initialize fall alert flag\nalert = 1\n# Fall detection function\ndef isFall(w, h):",
+        "detail": "falldetec",
+        "documentation": {}
+    },
+    {
+        "label": "colors",
+        "kind": 5,
+        "importPath": "falldetec",
+        "description": "falldetec",
+        "peekOfCode": "colors = np.random.uniform(0, 255, size=(len(classes), 3))\nlayer_names = net.getLayerNames()\noutputlayers = [layer_names[i - 1] for i in net.getUnconnectedOutLayers()]\n# Initialize fall alert flag\nalert = 1\n# Fall detection function\ndef isFall(w, h):\n    if h == 0:  # Prevent division by zero\n        return False\n    ratio = float(w) / h",
+        "detail": "falldetec",
+        "documentation": {}
+    },
+    {
+        "label": "layer_names",
+        "kind": 5,
+        "importPath": "falldetec",
+        "description": "falldetec",
+        "peekOfCode": "layer_names = net.getLayerNames()\noutputlayers = [layer_names[i - 1] for i in net.getUnconnectedOutLayers()]\n# Initialize fall alert flag\nalert = 1\n# Fall detection function\ndef isFall(w, h):\n    if h == 0:  # Prevent division by zero\n        return False\n    ratio = float(w) / h\n    if ratio >= 0.80:",
+        "detail": "falldetec",
+        "documentation": {}
+    },
+    {
+        "label": "outputlayers",
+        "kind": 5,
+        "importPath": "falldetec",
+        "description": "falldetec",
+        "peekOfCode": "outputlayers = [layer_names[i - 1] for i in net.getUnconnectedOutLayers()]\n# Initialize fall alert flag\nalert = 1\n# Fall detection function\ndef isFall(w, h):\n    if h == 0:  # Prevent division by zero\n        return False\n    ratio = float(w) / h\n    if ratio >= 0.80:\n        print(f\"Fall detected! Ratio: {ratio}\")",
+        "detail": "falldetec",
+        "documentation": {}
+    },
+    {
+        "label": "alert",
+        "kind": 5,
+        "importPath": "falldetec",
+        "description": "falldetec",
+        "peekOfCode": "alert = 1\n# Fall detection function\ndef isFall(w, h):\n    if h == 0:  # Prevent division by zero\n        return False\n    ratio = float(w) / h\n    if ratio >= 0.80:\n        print(f\"Fall detected! Ratio: {ratio}\")\n        return True\n    return False",
+        "detail": "falldetec",
+        "documentation": {}
+    },
+    {
+        "label": "mp_pose",
+        "kind": 5,
+        "importPath": "falldetec",
+        "description": "falldetec",
+        "peekOfCode": "mp_pose = mp.solutions.pose\nmp_drawing = mp.solutions.drawing_utils\npose = mp_pose.Pose()\n# Function to calculate angle\ndef calculate_angle(a, b, c):\n    a = np.array(a)  # First point\n    b = np.array(b)  # Mid point\n    c = np.array(c)  # End point\n    ba = a - b\n    bc = c - b",
+        "detail": "falldetec",
+        "documentation": {}
+    },
+    {
+        "label": "mp_drawing",
+        "kind": 5,
+        "importPath": "falldetec",
+        "description": "falldetec",
+        "peekOfCode": "mp_drawing = mp.solutions.drawing_utils\npose = mp_pose.Pose()\n# Function to calculate angle\ndef calculate_angle(a, b, c):\n    a = np.array(a)  # First point\n    b = np.array(b)  # Mid point\n    c = np.array(c)  # End point\n    ba = a - b\n    bc = c - b\n    cosine_angle = np.dot(ba, bc) / (np.linalg.norm(ba) * np.linalg.norm(bc))",
+        "detail": "falldetec",
+        "documentation": {}
+    },
+    {
+        "label": "pose",
+        "kind": 5,
+        "importPath": "falldetec",
+        "description": "falldetec",
+        "peekOfCode": "pose = mp_pose.Pose()\n# Function to calculate angle\ndef calculate_angle(a, b, c):\n    a = np.array(a)  # First point\n    b = np.array(b)  # Mid point\n    c = np.array(c)  # End point\n    ba = a - b\n    bc = c - b\n    cosine_angle = np.dot(ba, bc) / (np.linalg.norm(ba) * np.linalg.norm(bc))\n    angle = np.arccos(np.clip(cosine_angle, -1.0, 1.0))  # Prevent domain error",
+        "detail": "falldetec",
+        "documentation": {}
+    },
+    {
+        "label": "cap",
+        "kind": 5,
+        "importPath": "falldetec",
+        "description": "falldetec",
+        "peekOfCode": "cap = cv2.VideoCapture(\"fall.mp4\")\nwhile cap.isOpened():\n    ret, frame = cap.read()\n    if not ret:\n        break\n    # Convert to RGB\n    rgb_frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)\n    results = pose.process(rgb_frame)\n    activity = \"Unknown\"\n    if results.pose_landmarks:",
+        "detail": "falldetec",
+        "documentation": {}
+    },
+    {
+        "label": "calculate_angle",
+        "kind": 2,
+        "importPath": "fallwithoutyolo",
+        "description": "fallwithoutyolo",
+        "peekOfCode": "def calculate_angle(a, b, c):\n    a = np.array(a)  # First point\n    b = np.array(b)  # Mid point\n    c = np.array(c)  # End point\n    # Calculate angle using dot product\n    ba = a - b\n    bc = c - b\n    cosine_angle = np.dot(ba, bc) / (np.linalg.norm(ba) * np.linalg.norm(bc))\n    angle = np.arccos(cosine_angle)\n    return np.degrees(angle)",
+        "detail": "fallwithoutyolo",
+        "documentation": {}
+    },
+    {
+        "label": "mp_pose",
+        "kind": 5,
+        "importPath": "fallwithoutyolo",
+        "description": "fallwithoutyolo",
+        "peekOfCode": "mp_pose = mp.solutions.pose\nmp_drawing = mp.solutions.drawing_utils\npose = mp_pose.Pose()\n# Function to calculate angle\ndef calculate_angle(a, b, c):\n    a = np.array(a)  # First point\n    b = np.array(b)  # Mid point\n    c = np.array(c)  # End point\n    # Calculate angle using dot product\n    ba = a - b",
+        "detail": "fallwithoutyolo",
+        "documentation": {}
+    },
+    {
+        "label": "mp_drawing",
+        "kind": 5,
+        "importPath": "fallwithoutyolo",
+        "description": "fallwithoutyolo",
+        "peekOfCode": "mp_drawing = mp.solutions.drawing_utils\npose = mp_pose.Pose()\n# Function to calculate angle\ndef calculate_angle(a, b, c):\n    a = np.array(a)  # First point\n    b = np.array(b)  # Mid point\n    c = np.array(c)  # End point\n    # Calculate angle using dot product\n    ba = a - b\n    bc = c - b",
+        "detail": "fallwithoutyolo",
+        "documentation": {}
+    },
+    {
+        "label": "pose",
+        "kind": 5,
+        "importPath": "fallwithoutyolo",
+        "description": "fallwithoutyolo",
+        "peekOfCode": "pose = mp_pose.Pose()\n# Function to calculate angle\ndef calculate_angle(a, b, c):\n    a = np.array(a)  # First point\n    b = np.array(b)  # Mid point\n    c = np.array(c)  # End point\n    # Calculate angle using dot product\n    ba = a - b\n    bc = c - b\n    cosine_angle = np.dot(ba, bc) / (np.linalg.norm(ba) * np.linalg.norm(bc))",
+        "detail": "fallwithoutyolo",
+        "documentation": {}
+    },
+    {
+        "label": "cap",
+        "kind": 5,
+        "importPath": "fallwithoutyolo",
+        "description": "fallwithoutyolo",
+        "peekOfCode": "cap = cv2.VideoCapture(\"bb.mp4\")\nwhile cap.isOpened():\n    ret, frame = cap.read()\n    if not ret:\n        break\n    # Convert to RGB\n    rgb_frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)\n    results = pose.process(rgb_frame)\n    activity = \"Unknown\"\n    if results.pose_landmarks:",
+        "detail": "fallwithoutyolo",
+        "documentation": {}
+    },
+    {
+        "label": "voiceannouncement",
+        "kind": 2,
+        "importPath": "fallwithui",
+        "description": "fallwithui",
+        "peekOfCode": "def voiceannouncement():\n    engine.say(\"Fall Detected Please Help !\")\n    engine.runAndWait()\n# Button callbacks\ndef start_live_camera():\n    # Load YOLO model\n    obj_id = 0\n    net = cv2.dnn.readNet(\"yolov3-tiny.weights\", \"yolov3-tiny.cfg\")\n    classes = []\n    with open(\"coco.names\", \"r\") as f:",
+        "detail": "fallwithui",
+        "documentation": {}
+    },
+    {
+        "label": "start_live_camera",
+        "kind": 2,
+        "importPath": "fallwithui",
+        "description": "fallwithui",
+        "peekOfCode": "def start_live_camera():\n    # Load YOLO model\n    obj_id = 0\n    net = cv2.dnn.readNet(\"yolov3-tiny.weights\", \"yolov3-tiny.cfg\")\n    classes = []\n    with open(\"coco.names\", \"r\") as f:\n        classes = [line.strip() for line in f.readlines()]\n    colors = np.random.uniform(0, 255, size=(len(classes), 3))\n    layer_names = net.getLayerNames()\n    outputlayers = [layer_names[i - 1] for i in net.getUnconnectedOutLayers()]",
+        "detail": "fallwithui",
+        "documentation": {}
+    },
+    {
+        "label": "browse_video",
+        "kind": 2,
+        "importPath": "fallwithui",
+        "description": "fallwithui",
+        "peekOfCode": "def browse_video():\n    filepath = filedialog.askopenfilename(filetypes=[(\"Video Files\", \"*.mp4 *.avi *.mov *.mkv\")])\n    if filepath:\n        # Load YOLO model\n        obj_id = 0\n        net = cv2.dnn.readNet(\"yolov3-tiny.weights\", \"yolov3-tiny.cfg\")\n        classes = []\n        with open(\"coco.names\", \"r\") as f:\n            classes = [line.strip() for line in f.readlines()]\n        colors = np.random.uniform(0, 255, size=(len(classes), 3))",
+        "detail": "fallwithui",
+        "documentation": {}
+    },
+    {
+        "label": "engine",
+        "kind": 5,
+        "importPath": "fallwithui",
+        "description": "fallwithui",
+        "peekOfCode": "engine = pyttsx3.init()\ndef voiceannouncement():\n    engine.say(\"Fall Detected Please Help !\")\n    engine.runAndWait()\n# Button callbacks\ndef start_live_camera():\n    # Load YOLO model\n    obj_id = 0\n    net = cv2.dnn.readNet(\"yolov3-tiny.weights\", \"yolov3-tiny.cfg\")\n    classes = []",
+        "detail": "fallwithui",
+        "documentation": {}
+    },
+    {
+        "label": "root",
+        "kind": 5,
+        "importPath": "fallwithui",
+        "description": "fallwithui",
+        "peekOfCode": "root = tk.Tk()\nroot.title(\"Fall Detection and Alert System\")\nroot.geometry(\"700x500\")\nroot.resizable(False, False)\n# Load background image\nbg_image = Image.open(\"background.jpeg\")  # Replace with your image file\nbg_image = bg_image.resize((700, 500), Image.Resampling.LANCZOS)\nbg_photo = ImageTk.PhotoImage(bg_image)\n# Set background image\nbg_label = tk.Label(root, image=bg_photo)",
+        "detail": "fallwithui",
+        "documentation": {}
+    },
+    {
+        "label": "bg_image",
+        "kind": 5,
+        "importPath": "fallwithui",
+        "description": "fallwithui",
+        "peekOfCode": "bg_image = Image.open(\"background.jpeg\")  # Replace with your image file\nbg_image = bg_image.resize((700, 500), Image.Resampling.LANCZOS)\nbg_photo = ImageTk.PhotoImage(bg_image)\n# Set background image\nbg_label = tk.Label(root, image=bg_photo)\nbg_label.place(relwidth=1, relheight=1)\n# Header and buttons\nheader = tk.Label(root, text=\"FALL DETECTION AND ALERT SYSTEM\", font=(\"Helvetica\", 20, \"bold\"),\n                  bg=\"#ffffff\", fg=\"#0b3d91\")\nheader.place(relx=0.5, y=50, anchor=\"center\")",
+        "detail": "fallwithui",
+        "documentation": {}
+    },
+    {
+        "label": "bg_image",
+        "kind": 5,
+        "importPath": "fallwithui",
+        "description": "fallwithui",
+        "peekOfCode": "bg_image = bg_image.resize((700, 500), Image.Resampling.LANCZOS)\nbg_photo = ImageTk.PhotoImage(bg_image)\n# Set background image\nbg_label = tk.Label(root, image=bg_photo)\nbg_label.place(relwidth=1, relheight=1)\n# Header and buttons\nheader = tk.Label(root, text=\"FALL DETECTION AND ALERT SYSTEM\", font=(\"Helvetica\", 20, \"bold\"),\n                  bg=\"#ffffff\", fg=\"#0b3d91\")\nheader.place(relx=0.5, y=50, anchor=\"center\")\ndetect_btn = tk.Button(root, text=\"Detect from Live Camera\", font=(\"Helvetica\", 14),",
+        "detail": "fallwithui",
+        "documentation": {}
+    },
+    {
+        "label": "bg_photo",
+        "kind": 5,
+        "importPath": "fallwithui",
+        "description": "fallwithui",
+        "peekOfCode": "bg_photo = ImageTk.PhotoImage(bg_image)\n# Set background image\nbg_label = tk.Label(root, image=bg_photo)\nbg_label.place(relwidth=1, relheight=1)\n# Header and buttons\nheader = tk.Label(root, text=\"FALL DETECTION AND ALERT SYSTEM\", font=(\"Helvetica\", 20, \"bold\"),\n                  bg=\"#ffffff\", fg=\"#0b3d91\")\nheader.place(relx=0.5, y=50, anchor=\"center\")\ndetect_btn = tk.Button(root, text=\"Detect from Live Camera\", font=(\"Helvetica\", 14),\n                       bg=\"#4CAF50\", fg=\"white\", padx=20, pady=10, command=start_live_camera)",
+        "detail": "fallwithui",
+        "documentation": {}
+    },
+    {
+        "label": "bg_label",
+        "kind": 5,
+        "importPath": "fallwithui",
+        "description": "fallwithui",
+        "peekOfCode": "bg_label = tk.Label(root, image=bg_photo)\nbg_label.place(relwidth=1, relheight=1)\n# Header and buttons\nheader = tk.Label(root, text=\"FALL DETECTION AND ALERT SYSTEM\", font=(\"Helvetica\", 20, \"bold\"),\n                  bg=\"#ffffff\", fg=\"#0b3d91\")\nheader.place(relx=0.5, y=50, anchor=\"center\")\ndetect_btn = tk.Button(root, text=\"Detect from Live Camera\", font=(\"Helvetica\", 14),\n                       bg=\"#4CAF50\", fg=\"white\", padx=20, pady=10, command=start_live_camera)\ndetect_btn.place(relx=0.5, y=150, anchor=\"center\")\nbrowse_btn = tk.Button(root, text=\"Browse Video\", font=(\"Helvetica\", 14),",
+        "detail": "fallwithui",
+        "documentation": {}
+    },
+    {
+        "label": "header",
+        "kind": 5,
+        "importPath": "fallwithui",
+        "description": "fallwithui",
+        "peekOfCode": "header = tk.Label(root, text=\"FALL DETECTION AND ALERT SYSTEM\", font=(\"Helvetica\", 20, \"bold\"),\n                  bg=\"#ffffff\", fg=\"#0b3d91\")\nheader.place(relx=0.5, y=50, anchor=\"center\")\ndetect_btn = tk.Button(root, text=\"Detect from Live Camera\", font=(\"Helvetica\", 14),\n                       bg=\"#4CAF50\", fg=\"white\", padx=20, pady=10, command=start_live_camera)\ndetect_btn.place(relx=0.5, y=150, anchor=\"center\")\nbrowse_btn = tk.Button(root, text=\"Browse Video\", font=(\"Helvetica\", 14),\n                       bg=\"#2196F3\", fg=\"white\", padx=20, pady=10, command=browse_video)\nbrowse_btn.place(relx=0.5, y=230, anchor=\"center\")\nroot.mainloop()",
+        "detail": "fallwithui",
+        "documentation": {}
+    },
+    {
+        "label": "detect_btn",
+        "kind": 5,
+        "importPath": "fallwithui",
+        "description": "fallwithui",
+        "peekOfCode": "detect_btn = tk.Button(root, text=\"Detect from Live Camera\", font=(\"Helvetica\", 14),\n                       bg=\"#4CAF50\", fg=\"white\", padx=20, pady=10, command=start_live_camera)\ndetect_btn.place(relx=0.5, y=150, anchor=\"center\")\nbrowse_btn = tk.Button(root, text=\"Browse Video\", font=(\"Helvetica\", 14),\n                       bg=\"#2196F3\", fg=\"white\", padx=20, pady=10, command=browse_video)\nbrowse_btn.place(relx=0.5, y=230, anchor=\"center\")\nroot.mainloop()",
+        "detail": "fallwithui",
+        "documentation": {}
+    },
+    {
+        "label": "browse_btn",
+        "kind": 5,
+        "importPath": "fallwithui",
+        "description": "fallwithui",
+        "peekOfCode": "browse_btn = tk.Button(root, text=\"Browse Video\", font=(\"Helvetica\", 14),\n                       bg=\"#2196F3\", fg=\"white\", padx=20, pady=10, command=browse_video)\nbrowse_btn.place(relx=0.5, y=230, anchor=\"center\")\nroot.mainloop()",
+        "detail": "fallwithui",
+        "documentation": {}
+    },
+    {
+        "label": "sendalert",
+        "kind": 2,
+        "importPath": "sendmail",
+        "description": "sendmail",
+        "peekOfCode": "def sendalert():\n        for receiver_email, receiver_name in zip(receiver_emails, receiver_names):\n                print(\"Sending email...\")\n                # Configurating user's info\n                msg = MIMEMultipart()\n                msg['To'] = formataddr((receiver_name, receiver_email))\n                msg['From'] = formataddr((sender_name, sender_email))\n                msg['Subject'] = 'FALL DETECTED'\n                #msg.attach(MIMEText(email_body, 'html'))\n                try:",
+        "detail": "sendmail",
+        "documentation": {}
+    },
+    {
+        "label": "sender_email",
+        "kind": 5,
+        "importPath": "sendmail",
+        "description": "sendmail",
+        "peekOfCode": "sender_email = 'mindsetitsol.mysore@gmail.com'\nsender_name = 'mindset'\npassword = 'password'\nreceiver_emails = ['shri.shridhar1992@gmail.com']\nreceiver_names = ['shri']\n# Email body\n#email_html = open('email.html')\n#email_body = email_html.read()\nfilename = 'final_fall.jpg'\ndef sendalert():",
+        "detail": "sendmail",
+        "documentation": {}
+    },
+    {
+        "label": "sender_name",
+        "kind": 5,
+        "importPath": "sendmail",
+        "description": "sendmail",
+        "peekOfCode": "sender_name = 'mindset'\npassword = 'password'\nreceiver_emails = ['shri.shridhar1992@gmail.com']\nreceiver_names = ['shri']\n# Email body\n#email_html = open('email.html')\n#email_body = email_html.read()\nfilename = 'final_fall.jpg'\ndef sendalert():\n        for receiver_email, receiver_name in zip(receiver_emails, receiver_names):",
+        "detail": "sendmail",
+        "documentation": {}
+    },
+    {
+        "label": "password",
+        "kind": 5,
+        "importPath": "sendmail",
+        "description": "sendmail",
+        "peekOfCode": "password = 'password'\nreceiver_emails = ['shri.shridhar1992@gmail.com']\nreceiver_names = ['shri']\n# Email body\n#email_html = open('email.html')\n#email_body = email_html.read()\nfilename = 'final_fall.jpg'\ndef sendalert():\n        for receiver_email, receiver_name in zip(receiver_emails, receiver_names):\n                print(\"Sending email...\")",
+        "detail": "sendmail",
+        "documentation": {}
+    },
+    {
+        "label": "receiver_emails",
+        "kind": 5,
+        "importPath": "sendmail",
+        "description": "sendmail",
+        "peekOfCode": "receiver_emails = ['shri.shridhar1992@gmail.com']\nreceiver_names = ['shri']\n# Email body\n#email_html = open('email.html')\n#email_body = email_html.read()\nfilename = 'final_fall.jpg'\ndef sendalert():\n        for receiver_email, receiver_name in zip(receiver_emails, receiver_names):\n                print(\"Sending email...\")\n                # Configurating user's info",
+        "detail": "sendmail",
+        "documentation": {}
+    },
+    {
+        "label": "receiver_names",
+        "kind": 5,
+        "importPath": "sendmail",
+        "description": "sendmail",
+        "peekOfCode": "receiver_names = ['shri']\n# Email body\n#email_html = open('email.html')\n#email_body = email_html.read()\nfilename = 'final_fall.jpg'\ndef sendalert():\n        for receiver_email, receiver_name in zip(receiver_emails, receiver_names):\n                print(\"Sending email...\")\n                # Configurating user's info\n                msg = MIMEMultipart()",
+        "detail": "sendmail",
+        "documentation": {}
+    },
+    {
+        "label": "#email_html",
+        "kind": 5,
+        "importPath": "sendmail",
+        "description": "sendmail",
+        "peekOfCode": "#email_html = open('email.html')\n#email_body = email_html.read()\nfilename = 'final_fall.jpg'\ndef sendalert():\n        for receiver_email, receiver_name in zip(receiver_emails, receiver_names):\n                print(\"Sending email...\")\n                # Configurating user's info\n                msg = MIMEMultipart()\n                msg['To'] = formataddr((receiver_name, receiver_email))\n                msg['From'] = formataddr((sender_name, sender_email))",
+        "detail": "sendmail",
+        "documentation": {}
+    },
+    {
+        "label": "#email_body",
+        "kind": 5,
+        "importPath": "sendmail",
+        "description": "sendmail",
+        "peekOfCode": "#email_body = email_html.read()\nfilename = 'final_fall.jpg'\ndef sendalert():\n        for receiver_email, receiver_name in zip(receiver_emails, receiver_names):\n                print(\"Sending email...\")\n                # Configurating user's info\n                msg = MIMEMultipart()\n                msg['To'] = formataddr((receiver_name, receiver_email))\n                msg['From'] = formataddr((sender_name, sender_email))\n                msg['Subject'] = 'FALL DETECTED'",
+        "detail": "sendmail",
+        "documentation": {}
+    },
+    {
+        "label": "filename",
+        "kind": 5,
+        "importPath": "sendmail",
+        "description": "sendmail",
+        "peekOfCode": "filename = 'final_fall.jpg'\ndef sendalert():\n        for receiver_email, receiver_name in zip(receiver_emails, receiver_names):\n                print(\"Sending email...\")\n                # Configurating user's info\n                msg = MIMEMultipart()\n                msg['To'] = formataddr((receiver_name, receiver_email))\n                msg['From'] = formataddr((sender_name, sender_email))\n                msg['Subject'] = 'FALL DETECTED'\n                #msg.attach(MIMEText(email_body, 'html'))",
+        "detail": "sendmail",
+        "documentation": {}
+    }
+]
