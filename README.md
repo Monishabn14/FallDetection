@@ -16,6 +16,7 @@ The system fuses two lightweight models running locally on CPU:
 
 ## Explanation Video
 https://github.com/user-attachments/assets/675c39f4-b0bc-4557-9eec-f03aafa88aff
+
 ---
 
 ## Features
