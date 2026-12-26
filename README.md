@@ -198,31 +198,6 @@ From the dashboard:
 
 ---
 
-## Code Analysis & Known Issues
-
-A full review of `login.py`, `fallwithui.py`, and `sendmail.py` surfaced several concrete improvements worth addressing before production deployment:
-
-1. **Hardcoded SMTP Credentials (`sendmail.py`)**
-   - `sender_email`, `password` (app password), and `receiver_emails` are committed in plain text. Rotate the exposed app password immediately and load secrets from environment variables.
-2. **Synchronous Voice Thread Bug (`fallwithui.py`)**
-   - Lines 151 and 319 call `Thread(target=voiceannouncement(), daemon=True).start()` with parentheses, which **runs `voiceannouncement()` synchronously on the main video loop** and passes `None` as the thread target. Fix: `Thread(target=voiceannouncement, daemon=True).start()` (and guard `pyttsx3` access with a lock or dedicated worker queue, since `pyttsx3` is not thread-safe across concurrent calls).
-3. **Hardcoded Login Credentials & Broken Illustration Path (`login.py`)**
-   - `VALID_USERNAME` and `VALID_PASSWORD` are stored in plain text in `login.py`.
-   - `IMAGE_PATH = "\monis\Downloads\dadi.jpeg"` points to a missing local machine path (and contains unescaped backslashes), so the UI falls back to the placeholder oval labeled `"Illustration"`. Replace with a relative project asset (e.g., `images.png`).
-4. **Potential `UnboundLocalError` in `sendmail.py`**
-   - In `finally: server.quit()`, if `smtplib.SMTP('smtp.gmail.com', 587)` fails before `server` is assigned, the `finally` block raises an `UnboundLocalError`. Initialize `server = None` and call `if server: server.quit()`.
-5. **Duplicated Detection Pipelines (`fallwithui.py`)**
-   - `start_live_camera()` and `browse_video()` duplicate ~150 lines of nearly identical YOLO + MediaPipe logic (differing only in video source and `isFall` threshold `1.20` vs `0.80`). Refactoring into a shared `run_detection(source, ratio_threshold)` helper removes drift and simplifies maintenance.
-6. **Left-Side-Only Joint Angles & Single-Shot Alert Reset (`fallwithui.py`)**
-   - `hip_angle` and `knee_angle` only inspect left-side landmarks (`LEFT_SHOULDER`, `LEFT_HIP`, `LEFT_KNEE`, `LEFT_ANKLE`), reducing accuracy when the subject faces away from the camera or is occluded on the left. Averaging or selecting the higher-visibility side improves robustness.
-   - Once `alert` becomes `0`, no further email alerts fire for the rest of the stream. Adding a cooldown timer (e.g., 60 seconds) allows alerting on repeated falls while still preventing spam.
-7. **Unused Imports / Variables & Platform Note**
-   - `obj_id`, `colors`, and `img_path` in `fallwithui.py` are unused.
-   - The `Forgot password?` label in `login.py` is currently decorative (no click handler bound).
-   - `fallwithui.py` uses `tk.Button` over an OpenCV window on the main Tkinter thread; running detection on a background thread keeps the GUI responsive while streaming.
-   - On Windows displays scaled above 100% DPI, the `700×500` header text (`Helvetica 20 bold`) in `fallwithui.py` can clip horizontally. Slightly reducing the font size or increasing window width avoids clipping.
-
----
 
 ## Documentation
 
