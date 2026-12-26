@@ -15,11 +15,7 @@ The system fuses two lightweight models running locally on CPU:
 ---
 
 ## Explanation Video
-
-> **Watch the full narrated walkthrough:** [`fall_detection_explainer.mp4`](fall_detection_explainer.mp4) (`1600×900`, H.264/AAC, ~3 min) — covers project goals, architecture, classification thresholds, setup, real UI walkthrough, live detection clips on `bb.mp4` and `fall.mp4`, and recommended hardening steps.
-
-*(If viewing on GitHub, click the file link above to play or download the video. Note: you may want to remove the unrelated reference clip `734565448-29260a42-0342-497a-a284-a7222899d3d3.mp4` before publishing.)*
-
+https://github.com/user-attachments/assets/675c39f4-b0bc-4557-9eec-f03aafa88aff
 ---
 
 ## Features
@@ -33,24 +29,6 @@ The system fuses two lightweight models running locally on CPU:
   - Saves the fall snapshot to `final_fall.jpg`
   - Sends an SMTP email over Gmail TLS (`smtp.gmail.com:587`) with `final_fall.jpg` attached to configured caregivers
   - Uses a one-shot `alert` flag (`1 → 0`) per session to prevent repeated email spam during a single incident.
-
----
-
-## Screenshots & Live Detection Outputs
-
-### Desktop Interface
-
-| Login Gate (`login.py`) | Main Dashboard (`fallwithui.py`) |
-| :---: | :---: |
-| ![Login UI](docs/assets/login_ui.png) | ![Dashboard UI](docs/assets/dashboard_ui.png) |
-
-### Detection Pipeline Output
-
-Captured by running the repository's YOLOv3-tiny + MediaPipe Pose pipeline on the bundled sample clips (`bb.mp4` and `fall.mp4`, with email alerting disabled during capture):
-
-| Standing (`bb.mp4`) | Sitting (`bb.mp4`) | Fall Detected (`fall.mp4`) |
-| :---: | :---: | :---: |
-| ![Standing Detection](docs/assets/detect_standing.png) | ![Sitting Detection](docs/assets/detect_sitting.png) | ![Fall Detected](docs/assets/detect_fall.png) |
 
 ---
 
